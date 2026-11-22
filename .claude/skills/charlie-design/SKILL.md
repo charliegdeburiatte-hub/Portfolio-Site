@@ -63,7 +63,6 @@ It works properly on a phone first, and looks second. Never a desktop site squas
 ## Fun (all small, nothing major)
 
 Ideas Charlie likes. Use a few, never all:
-- A siege or a roller coaster being built.
 - Little comments and jokey references to random things.
 - A short intro (purpose not decided yet).
 - A purposely dead link "into the unknown" with falling snowflakes. It must be obviously a joke, not a broken link.
@@ -92,6 +91,7 @@ Draft. The voice is the part most likely to change.
 - Toggles that do nothing, or four buttons that all lead to the CV.
 - Placeholder text, AI-sounding copy, invented facts.
 - Pixel art and a candle on screen
+- Drawn illustrations of objects or scenes (castles, coasters, buildings, people), unless Charlie supplies the art. Code-drawn art has failed. Abstract layered rolling hills in the palette are allowed, for depth.
 
 ## How to work
 
