@@ -1,11 +1,12 @@
-// Every section starts on column 1, the same left edge as the hero.
+// Every section starts on column 1, the same left edge as the hero. Heading and its short
+// intro share a line on desktop and stack on phones
 export function SectionHeading({ id, title, intro, className = '' }) {
   return (
-    <header className={`col-span-full lg:col-span-7 ${className}`}>
-      <h2 id={id} className="display m-0 text-[clamp(1.5rem,3.4vw,2.25rem)] text-text">
+    <header className={`col-span-full flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4 ${className}`}>
+      <h2 id={id} className="display m-0 text-[1.375rem] text-text">
         {title}
       </h2>
-      {intro && <p className="mt-3 mb-0 max-w-[56ch] text-text-2">{intro}</p>}
+      {intro && <p className="m-0 max-w-[56ch] text-text-2">{intro}</p>}
     </header>
   );
 }

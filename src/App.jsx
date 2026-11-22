@@ -26,11 +26,11 @@ function App() {
         {/* Colour blocks: the hero's hills flow into the sage of Projects, then an umber strip
             marks the end of each section. Contact and the footer share one umber block */}
         <Hero />
-        <div className="band band-sage"><Projects /></div>
+        <Projects />
         <div className="band-end" aria-hidden="true" />
-        <div className="band"><About /></div>
+        <div className="band band-sage"><About /></div>
         <div className="band-end" aria-hidden="true" />
-        <div className="band band-sage"><Skills /></div>
+        <div className="band"><Skills /></div>
         <div className="band-end" aria-hidden="true" />
         <div className="band band-umber"><Contact onOpenCV={openCV} /></div>
       </main>

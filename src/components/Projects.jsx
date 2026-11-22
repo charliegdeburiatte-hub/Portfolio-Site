@@ -1,7 +1,7 @@
 import contentData from '../CONTENT_DATA.json';
 import { SectionHeading } from './ui';
 
-const IT_PROJECTS = ['homelab-environment', 'intel-platform-diagnostics', 'outlook-sync-repair', 'custom-pc-build'];
+const IT_PROJECTS = ['outlook-sync-repair', 'intel-platform-diagnostics', 'homelab-environment', 'custom-pc-build'];
 const SOFTWARE_PROJECTS = ['freddo-index', 'interview-help', 'freelance-portfolio-client', 'hjelply'];
 
 // Only years the content already states. The rest stay blank rather than guessed:
@@ -35,68 +35,88 @@ function Links({ links }) {
   );
 }
 
-// A plain row: name, one line, then the year and links together underneath, so they
-// stay next to the words they belong to at every width. No box, no title bar, no status dot
-function Row({ project, children, line, titleAs = 'h4' }) {
-  const Title = titleAs;
-  const { id, title, tagline, links } = project;
-  const year = YEARS[project.id];
-  const hasLinks = links && (links.demo || links.github);
+// The short last sentence of a tagline, like "It wasn't.", sits under it as a dry aside
+function splitAside(text) {
+  const i = text.lastIndexOf('. ');
+  const last = i > -1 ? text.slice(i + 2) : '';
+  return last && last.length <= 16 ? [text.slice(0, i + 1), last] : [text, null];
+}
+
+// Support work: a loose two-column list, no boxes. Status and year as a small label on top
+function Fix({ project }) {
+  const { id, title, tagline, status_label: status } = project;
+  const year = YEARS[id];
+  const [line, aside] = splitAside(tagline);
   return (
-    <li id={id === 'job-application-analyzer' ? 'job-application-analyser' : id} className="py-4">
-      <Title className="m-0 text-[1.0625rem] font-semibold leading-snug text-text">{title}</Title>
-      <p className="mt-1 mb-0 max-w-[60ch] text-text-2">{line ?? tagline}</p>
-      {children}
-      {/* A year only where the data gives one */}
-      {(year || hasLinks) && (
-        <div className="mt-1 flex flex-wrap items-center gap-x-5">
-          {year && <span className="text-note text-text-2">{year}</span>}
-          <Links links={links} />
-        </div>
-      )}
+    <li id={id}>
+      <p className="m-0 text-fine font-semibold uppercase tracking-[0.06em] text-anodised">
+        {[status, year].filter(Boolean).join(', ')}
+      </p>
+      <h3 className="mt-0.5 mb-0 text-[1.1875rem] font-semibold leading-snug text-text">{title}</h3>
+      <p className="mt-1.5 mb-0 max-w-[60ch] text-text-2">{line}</p>
+      {aside && <p className="mt-2 mb-0 text-note italic text-anodised">{aside}</p>}
     </li>
   );
 }
 
-// From 1024px the two groups sit side by side, IT work on the left
-function Group({ id, title, ids, side }) {
-  const place = side === 'right' ? 'mt-10 lg:col-span-6 lg:col-start-7 lg:mt-0' : 'lg:col-span-6 lg:col-start-1';
+// The other software: name, one line, links, with a hairline between rows
+function BuiltRow({ project }) {
+  const { id, title, tagline, links } = project;
   return (
-    <section aria-labelledby={id} className={`col-span-full ${place}`}>
-      <h3 id={id} className="m-0 text-note font-semibold text-text-2">{title}</h3>
-      <ul className="m-0 list-none p-0">
-        {ids.map((pid) => <Row key={pid} project={byId(pid)} />)}
-      </ul>
-    </section>
+    <li id={id} className="border-b border-silver-lo py-4 first:pt-0">
+      <h4 className="m-0 text-[1.125rem] font-semibold leading-snug text-text">{title}</h4>
+      <p className="mt-1 mb-0 max-w-[60ch] text-text-2">{tagline}</p>
+      <Links links={links} />
+    </li>
   );
 }
 
 function Projects() {
   const flagship = byId('job-application-analyzer');
   return (
-    <section id="projects" aria-labelledby="projects-title" className="wrap pt-6 pb-28 lg:pb-36">
-      <div className="grid-12 gap-y-8">
-        <SectionHeading id="projects-title" title="Projects" />
-
-        <ul className="m-0 col-span-full list-none p-0 lg:col-span-8">
-          {/* The hero panel already carries the Analyser's tagline, so this row uses the first
-              sentence of Charlie's own "why I built it" from the data instead */}
-          <Row project={flagship} titleAs="h3" line={`${flagship.why_built.split('. ')[0]}.`}>
-            {flagship.how_built && (
-              <div className="mt-4">
-                <h4 className="m-0 text-note font-semibold text-text">How it was built</h4>
-                {flagship.how_built.split('\n\n').map((para) => (
-                  <p key={para.slice(0, 24)} className="mt-1 mb-0 max-w-[60ch] text-note text-text-2">{para}</p>
-                ))}
-              </div>
-            )}
-          </Row>
-        </ul>
-
-        <Group id="projects-it" title="IT and infrastructure" ids={IT_PROJECTS} side="left" />
-        <Group id="projects-software" title="Other software" ids={SOFTWARE_PROJECTS} side="right" />
+    <>
+      {/* Support work first, on sage, straight after the hero's hills */}
+      <div className="band band-sage">
+        <section id="projects" aria-labelledby="projects-title" className="wrap pb-16 lg:pb-20">
+          <div className="grid-12 gap-y-8">
+            <SectionHeading id="projects-title" title="Support work" intro="The faults I've fixed and the setup I practise on." />
+            <ul className="col-span-full m-0 grid list-none gap-x-16 gap-y-10 p-0 lg:grid-cols-2">
+              {IT_PROJECTS.map((pid) => <Fix key={pid} project={byId(pid)} />)}
+            </ul>
+          </div>
+        </section>
       </div>
-    </section>
+      <div className="band-end" aria-hidden="true" />
+
+      {/* Then the things I've built: the Analyser on the left, the rest as a list beside it */}
+      <div className="band">
+        <section aria-labelledby="built-title" className="wrap pb-16 lg:pb-20">
+          <div className="grid-12 gap-y-8">
+            <SectionHeading id="built-title" title="Things I've built" />
+            <article id="job-application-analyser" aria-labelledby="flagship-title" className="col-span-full lg:col-span-5">
+              <p className="m-0 text-fine font-semibold uppercase tracking-[0.06em] text-anodised">{flagship.status_label}</p>
+              <h3 id="flagship-title" className="mt-2 mb-0 text-[1.625rem] font-semibold leading-tight text-text">{flagship.title}</h3>
+              <p className="mt-2.5 mb-0 text-text">{flagship.tagline}.</p>
+              <p className="mt-3 mb-0 max-w-[52ch] text-text-2">
+                Scoring runs in your browser. The cover letter and CV suggestions send your CV details and the job description to Anthropic, using your own API key.
+              </p>
+              <div className="mt-1"><Links links={flagship.links} /></div>
+              {flagship.how_built && (
+                <div className="mt-4">
+                  <h4 className="m-0 text-note font-semibold text-text">How it was built</h4>
+                  {flagship.how_built.split('\n\n').map((para) => (
+                    <p key={para.slice(0, 24)} className="mt-1 mb-0 max-w-[60ch] text-note text-text-2">{para}</p>
+                  ))}
+                </div>
+              )}
+            </article>
+            <ul className="col-span-full m-0 list-none p-0 lg:col-span-7">
+              {SOFTWARE_PROJECTS.map((pid) => <BuiltRow key={pid} project={byId(pid)} />)}
+            </ul>
+          </div>
+        </section>
+      </div>
+    </>
   );
 }
 
