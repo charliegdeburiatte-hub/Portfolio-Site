@@ -7,24 +7,24 @@ function About() {
   const vantage = work_experience.find((job) => job.company === 'VantageUAV');
 
   return (
-    <section id="about" aria-labelledby="about-title" className="wrap pt-4 pb-24 lg:pb-32">
-      <div className="grid-12 gap-y-10">
+    <section id="about" aria-labelledby="about-title" className="wrap pb-16 lg:pb-20">
+      <div className="grid-12 gap-x-16 gap-y-8">
         <SectionHeading id="about-title" title="About" />
 
-        <div className="flex max-w-[64ch] flex-col gap-5 text-[1.125rem] leading-[1.65] text-text sm:col-span-8 lg:col-span-6 lg:col-start-1">
+        <div className="flex max-w-[64ch] flex-col gap-5 text-[1.125rem] leading-[1.65] text-text col-span-full lg:col-span-7">
           {bio.medium.split('\n\n').map((para) => (
             <p key={para.slice(0, 24)} className="m-0">{para}</p>
           ))}
         </div>
 
-        <div className="max-w-[56ch] sm:col-span-8 lg:col-span-5 lg:col-start-8">
+        <div className="col-span-full max-w-[56ch] lg:col-span-5">
           <h3 className="m-0 pb-2 text-[1rem] font-semibold text-text">Timeline</h3>
           <ol className="m-0 list-none p-0">
             {timeline.map((item) => {
               const isVantage = item.milestone.includes('VantageUAV');
               return (
                 <li key={item.period} className="py-3">
-                  <p className="m-0 text-fine text-anodised">{item.period}</p>
+                  <p className="m-0 text-fine font-semibold text-anodised">{item.period}</p>
                   <p className="mt-0.5 mb-0 font-semibold leading-snug text-text">{item.milestone}</p>
                   {isVantage && vantage ? (
                     <ul className="mt-1 mb-0 list-disc pl-4 text-note text-text-2 marker:text-anodised" aria-label="What I did at VantageUAV">
