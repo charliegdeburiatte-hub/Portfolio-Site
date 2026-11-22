@@ -42,16 +42,14 @@ function splitAside(text) {
   return last && last.length <= 16 ? [text.slice(0, i + 1), last] : [text, null];
 }
 
-// Support work: a loose two-column list, no boxes. Status and year as a small label on top
+// Support work: a loose two-column list, no boxes. The year, where the data gives one, as a small line on top
 function Fix({ project }) {
-  const { id, title, tagline, status_label: status } = project;
+  const { id, title, tagline } = project;
   const year = YEARS[id];
   const [line, aside] = splitAside(tagline);
   return (
     <li id={id}>
-      <p className="m-0 text-fine font-semibold uppercase tracking-[0.06em] text-anodised">
-        {[status, year].filter(Boolean).join(', ')}
-      </p>
+      {year && <p className="m-0 text-fine font-semibold text-anodised">{year}</p>}
       <h3 className="mt-0.5 mb-0 text-[1.1875rem] font-semibold leading-snug text-text">{title}</h3>
       <p className="mt-1.5 mb-0 max-w-[60ch] text-text-2">{line}</p>
       {aside && <p className="mt-2 mb-0 text-note italic text-anodised">{aside}</p>}
@@ -94,7 +92,7 @@ function Projects() {
           <div className="grid-12 gap-y-8">
             <SectionHeading id="built-title" title="Things I've built" />
             <article id="job-application-analyser" aria-labelledby="flagship-title" className="col-span-full lg:col-span-5">
-              <p className="m-0 text-fine font-semibold uppercase tracking-[0.06em] text-anodised">{flagship.status_label}</p>
+              <p className="m-0 text-fine font-semibold text-anodised">{flagship.status_label}, {YEARS[flagship.id]}</p>
               <h3 id="flagship-title" className="mt-2 mb-0 text-[1.625rem] font-semibold leading-tight text-text">{flagship.title}</h3>
               <p className="mt-2.5 mb-0 text-text">{flagship.tagline}.</p>
               <p className="mt-3 mb-0 max-w-[52ch] text-text-2">
