@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  /* Earthy: cream and sage grounds, dark plum as the deep accent. Token names kept from before,
+  /* Earthy: cream and sage grounds, warm umber as the dark anchor. Token names kept from before,
      so every component picks up the new colours without its own changes */
   --color-ground: #F4EFE3;
   --color-sage: #E1E6CF;
-  --color-plum: #2F1A3B;
+  /* The dark anchor, like old timber. Every dark colour on the site comes from this one line */
+  --color-umber: #3F2C20;
   --color-panel: #EBE4D3;
   --color-raised: #FBF8F1;
   --color-rules: #DDD5C2;
@@ -38,6 +39,10 @@
   --ease-focus: cubic-bezier(0.2, 0, 0, 1);
   --gutter: 1rem;
   --margin: 1.25rem;
+
+  /* Links and the focus ring: umber on the light grounds, turned light on the umber block */
+  --color-link: var(--color-umber);
+  --color-focus: var(--color-umber);
 }
 
 /* Unlayered, like :root above: inside @layer base these lost to it and never applied */
@@ -105,14 +110,14 @@
     color: var(--color-ground);
   }
 
-  /* The focus ring, in plum. It settles in with a short ease */
+  /* The focus ring, in umber. It settles in with a short ease */
   :focus-visible {
-    outline: 2px solid var(--color-plum);
+    outline: 2px solid var(--color-focus);
     outline-offset: 3px;
     animation: focus-settle 200ms var(--ease-focus);
   }
 
-  a { color: var(--color-plum); text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  a { color: var(--color-link); text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 
   html {
     scrollbar-color: var(--color-rules) var(--color-ground);
@@ -142,31 +147,32 @@
     .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   }
 
-  /* ── Colour blocks: cream and sage sections, a plum strip where one ends ── */
+  /* ── Colour blocks: cream and sage sections, an umber strip where one ends ── */
 
   .band { padding-top: 4.5rem; }
   .band-sage { background: var(--color-sage); }
-  .band-end { height: 1rem; background: var(--color-plum); }
+  .band-end { height: 1rem; background: var(--color-umber); }
   @media (max-width: 639px) {
     .band { padding-top: 3rem; }
     .band-end { height: 0.75rem; }
   }
 
-  /* Contact and the footer sit on plum. The same tokens, turned light on dark */
-  .band-plum {
-    background: #2F1A3B;
+  /* Contact and the footer sit on umber. The same tokens, turned light on dark, all mixed
+     from the one umber so a new shade carries through */
+  .band-umber {
+    background: var(--color-umber);
     --color-text: #F2EAD9;
-    --color-text-2: #C9BCCB;
+    --color-text-2: #D8CBB8;
     --color-anodised: #CFDCB5;
-    --color-panel: #3A2547;
-    --color-ground: #2A1734;
-    --color-silver: #8C7896;
-    --color-silver-lo: #4A3556;
+    --color-link: #CFDCB5;
+    --color-focus: #F2EAD9;
+    --color-panel: color-mix(in srgb, var(--color-umber), #F2EAD9 8%);
+    --color-ground: color-mix(in srgb, var(--color-umber), #000 20%);
+    --color-silver: color-mix(in srgb, var(--color-umber), #F2EAD9 40%);
+    --color-silver-lo: color-mix(in srgb, var(--color-umber), #F2EAD9 14%);
     --color-silver-hi: #F2EAD9;
-    --color-plum: #F2EAD9;
     color: var(--color-text);
   }
-  .band-plum a { color: #CFDCB5; }
 
   /* ── The hills under the hero: abstract layers for depth, nothing drawn ── */
 
@@ -206,13 +212,13 @@
     transition: background-color 160ms var(--ease-focus), border-color 160ms var(--ease-focus);
   }
 
-  /* The one primary action on screen, View CV: plum, cream lettering */
+  /* The one primary action on screen, View CV: umber, cream lettering */
   .btn-primary {
     color: #F4EFE3;
-    background: var(--color-plum);
+    background: var(--color-umber);
     border: 0;
   }
-  .btn-primary:hover { background: #452a55; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--color-umber), #F4EFE3 12%); }
 
   .btn-secondary {
     color: var(--color-text);
@@ -228,7 +234,7 @@
     position: relative;
     min-height: 44px;
     font-weight: 600;
-    color: var(--color-plum);
+    color: var(--color-link);
     text-decoration: underline;
     text-decoration-color: currentColor;
     text-underline-offset: 0.3em;

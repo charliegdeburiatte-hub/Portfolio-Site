@@ -23,8 +23,8 @@ function App() {
       </a>
       <Navigation onOpenCV={openCV} />
       <main id="main">
-        {/* Colour blocks: the hero's hills flow into the sage of Projects, then a plum strip
-            marks the end of each section. Contact and the footer share one plum block */}
+        {/* Colour blocks: the hero's hills flow into the sage of Projects, then an umber strip
+            marks the end of each section. Contact and the footer share one umber block */}
         <Hero />
         <div className="band band-sage"><Projects /></div>
         <div className="band-end" aria-hidden="true" />
@@ -32,9 +32,9 @@ function App() {
         <div className="band-end" aria-hidden="true" />
         <div className="band band-sage"><Skills /></div>
         <div className="band-end" aria-hidden="true" />
-        <div className="band band-plum"><Contact onOpenCV={openCV} /></div>
+        <div className="band band-umber"><Contact onOpenCV={openCV} /></div>
       </main>
-      <div className="band-plum"><Footer /></div>
+      <div className="band-umber"><Footer /></div>
       <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
       <EasterEggs />
     </>

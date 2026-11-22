@@ -23,7 +23,7 @@ function CVModal({ open, onClose }) {
       aria-labelledby="cv-title"
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
-      className="cv-dialog fixed inset-0 m-[var(--margin)] h-[calc(100svh-2*var(--margin))] w-[calc(100%-2*var(--margin))] max-w-none max-h-none overflow-visible border-0 bg-transparent p-0 text-text backdrop:bg-[rgb(47_26_59/0.6)]"
+      className="cv-dialog fixed inset-0 m-[var(--margin)] h-[calc(100svh-2*var(--margin))] w-[calc(100%-2*var(--margin))] max-w-none max-h-none overflow-visible border-0 bg-transparent p-0 text-text backdrop:bg-umber/60"
     >
       <div className="flex h-full flex-col rounded-lg border border-silver bg-raised">
         <div className="flex min-h-[2.875rem] items-center gap-3 border-b border-silver px-5 py-2">
