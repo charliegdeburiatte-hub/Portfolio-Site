@@ -1,100 +1,44 @@
 import contentData from '../CONTENT_DATA.json';
-// The glass sits over a real screenshot of the Analyser, taken with a made-up CV
-import screenshot from '../assets/analyser.png';
 
-function Hero({ onOpenCV }) {
+function Hero() {
   const { name, headline, location } = contentData.personal;
-  const flagship = contentData.projects[0];
 
   return (
-    <section id="top" aria-labelledby="hero-name" className="wrap pt-6 pb-8 lg:pt-10 lg:pb-6">
-      {/* Desktop: the plate sits in front of the screenshot's top left; the glass panel covers the
-          screenshot's lower part across exactly the same columns, so there is always image behind
-          the glass. From 1800px wide both start a column earlier, on column 6, so the gap to the hero text
-          stays short. The panel overlaps the plate by 2.5rem, inside the plate's 3rem bottom padding, so it
-          never reaches the letters. The screenshot takes its height from the grid, not the image.
-          Phones: plate, headline, then the screenshot and panel sharing one cell, then the prose. */}
-      <div className="grid-12 gap-y-4 lg:gap-y-0">
-        {/* Nameplate: columns 1 to 8, steel with a chrome edge, flat lettering */}
-        <div
-          data-check="name-block"
-          className="nameplate z-[2] row-start-1 px-6 py-5 sm:col-[1/span_8] lg:col-span-8 lg:col-start-1 lg:self-start lg:px-10 lg:pt-9 lg:pb-12"
-        >
-          <h1 id="hero-name" className="display m-0 max-w-[11ch] text-[clamp(1.75rem,4.4vw,5.5rem)] text-text sm:max-w-none">
+    <section id="top" aria-labelledby="hero-name" className="pt-10 lg:pt-20">
+      {/* Desktop: name, role and headline on the left; who I'm looking for on the right.
+          Phones: one column in the same order */}
+      <div className="wrap grid-12 gap-y-6 lg:items-end">
+        <div className="col-span-full lg:col-span-7">
+          <h1 id="hero-name" className="display m-0 max-w-[11ch] text-[clamp(1.875rem,4.6vw,4rem)] text-text">
             {name}
           </h1>
-          <p className="lines-snap-155 mt-3 mb-0 text-[clamp(1rem,1.4vw,1.25rem)] font-medium text-text-2">IT support, {location}</p>
-        </div>
-
-        {/* The first-screen silver hairline (S5), above the headline */}
-        <div className="row-start-2 border-t border-silver-lo pt-4 sm:col-[1/span_8] lg:col-span-5 lg:col-start-1 lg:mt-10 lg:pt-8">
-          <p className="m-0 max-w-[30ch] text-[clamp(1.25rem,1.75vw,2.75rem)] font-medium lines-snap-130 text-text">
+          <p className="mt-3 mb-0 text-[1.25rem] font-medium text-anodised">IT support, {location}</p>
+          <p className="mt-6 mb-0 max-w-[26ch] text-[clamp(1.375rem,2vw,1.75rem)] font-medium leading-snug text-text lg:mt-8">
             {headline}
           </p>
         </div>
 
-        {/* The screenshot the glass bends */}
-        <figure className="photo relative z-[1] col-start-1 row-start-3 m-0 overflow-hidden sm:col-[1/span_8] lg:col-span-6 lg:col-start-7 3xl:col-span-7 3xl:col-start-6 lg:row-span-3 lg:row-start-1">
-          <img
-            src={screenshot}
-            alt="The Job Application Analyser showing a made-up example CV scored against a job description"
-            width="1200"
-            height="900"
-            className="absolute inset-0 block h-full w-full object-cover object-left-top"
-          />
-        </figure>
-
-        {/* Analyser panel: glass over the screenshot, overlapping the nameplate's lower right edge */}
-        <article
-          id="analyser-panel"
-          data-check="analyser-panel"
-          aria-labelledby="flagship-title"
-          className="glass glass-frame relative z-10 col-start-1 row-start-3 mt-12 rounded-lg p-5 sm:col-[1/span_8] sm:p-7 lg:col-span-6 lg:col-start-7 3xl:col-span-7 3xl:col-start-6 lg:row-span-2 lg:row-start-2 lg:-mt-10"
-        >
-          <div className="flex flex-col items-start gap-5 sm:h-full sm:flex-row sm:gap-6">
-            <div className="min-w-0 flex-1">
-              <p className="m-0 flex items-center gap-2 text-fine text-text-2">
-                <span className="status-dot" aria-hidden="true" />
-                Live
-              </p>
-              <h2 id="flagship-title" className="mt-2 mb-0 text-[1.375rem] font-semibold leading-tight text-text">
-                {flagship.title}
-              </h2>
-              <p className="mt-2 mb-0 max-w-[48ch] text-text">{flagship.tagline}.</p>
-              <p className="mt-3 mb-0 max-w-[52ch] text-note text-text-2">
-                Scoring runs in your browser. The cover letter and CV suggestions send your CV details and the job description to Anthropic, using your own API key. The screenshot uses a made-up example CV.
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
-                <a className="inline-link" href={flagship.links.github} target="_blank" rel="noopener noreferrer">
-                  View code
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-                <a className="inline-link" href="#job-application-analyser">How it was built</a>
-              </div>
-            </div>
-
-            {/* The score dial: the one knurled control. It opens the Analyser */}
-            <a className="dial sm:self-end" href={flagship.links.demo} target="_blank" rel="noopener noreferrer">
-              Open
-              <br />
-              app
-              <span className="sr-only">(opens the Analyser in a new tab)</span>
-            </a>
-          </div>
-        </article>
-
-        <div className="row-start-4 sm:col-[1/span_8] lg:col-span-5 lg:col-start-1 lg:row-start-3 lg:pt-5">
-          <p className="m-0 max-w-[60ch] text-[clamp(1.0625rem,1vw,1.375rem)] text-text-2">
-            I&apos;m looking for IT support roles or freelance work, ideally remote, from Looe in Cornwall.
+        <div className="col-span-full border-l-[3px] border-anodised pl-6 lg:col-span-5">
+          <p className="m-0 text-note text-text-2">
+            <strong className="font-semibold text-text">Open to opportunities.</strong> IT support roles or freelance work, ideally remote.
+          </p>
+          <p className="mt-3 mb-0 max-w-[58ch] text-text-2">
             I did Tier 1‑2 support at VantageUAV and have run a home lab since 2022. I also have the Google IT
             Support certificate, and I&apos;ve studied for CompTIA A+ but haven&apos;t sat the exam yet.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <button type="button" className="btn-secondary" onClick={onOpenCV}>View CV</button>
-            <a className="inline-link" href="#contact">Get in touch</a>
-          </div>
+          <a className="inline-link mt-1" href="#contact">Get in touch</a>
         </div>
       </div>
+
+      {/* Layered hills, abstract, for depth only. The front layer is the sage of the next section,
+          so the hero flows straight into Projects */}
+      <svg className="hills mt-10 lg:mt-12" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path fill="#DFE3C9" d="M0 70 C 160 20, 300 30, 440 52 S 700 10, 860 34 S 1140 4, 1300 30 S 1410 38, 1440 30 V170 H0Z" />
+        <path fill="#E6DBC0" d="M0 98 C 170 62, 320 68, 470 86 S 740 50, 900 66 S 1180 46, 1320 70 S 1420 76, 1440 72 V170 H0Z" />
+        <path fill="#C3CCA5" d="M0 122 C 140 96, 300 98, 450 114 S 720 86, 880 100 S 1160 88, 1300 104 S 1410 110, 1440 106 V170 H0Z" />
+        <path fill="#D6C7A2" d="M0 142 C 180 124, 360 128, 520 138 S 820 120, 1000 132 S 1300 126, 1440 134 V170 H0Z" />
+        <path fill="#E1E6CF" d="M0 160 C 200 148, 400 152, 600 158 S 960 146, 1160 154 S 1360 152, 1440 156 V170 H0Z" />
+      </svg>
     </section>
   );
 }

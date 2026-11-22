@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 
 const sections = [
   { id: 'projects', label: 'Projects' },
@@ -10,8 +9,6 @@ const sections = [
 
 function Navigation({ onOpenCV }) {
   const [active, setActive] = useState('');
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef(null);
 
   // Highlight the section being read: the last one whose top has passed a line 30% down the
   // screen. Above Projects (the hero) nothing is highlighted; at the very bottom of the page
@@ -41,21 +38,6 @@ function Navigation({ onOpenCV }) {
     };
   }, []);
 
-  // Close the phone menu on Escape, a tap outside it, or focus moving out of it
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false); };
-    const onOutside = (e) => { if (!menuRef.current?.contains(e.target)) setMenuOpen(false); };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('pointerdown', onOutside);
-    window.addEventListener('focusin', onOutside);
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onOutside);
-      window.removeEventListener('focusin', onOutside);
-    };
-  }, [menuOpen]);
-
   const linkClass = (id) =>
     `relative inline-flex items-center min-h-11 px-3 text-note font-medium no-underline transition-colors duration-150 ${
       active === id
@@ -63,54 +45,30 @@ function Navigation({ onOpenCV }) {
         : 'text-text-2 hover:text-text'
     }`;
 
+  // Desktop: the sections sit beside View CV. Phones: they drop to a row of their own under
+  // the name, always visible, so there is no menu to open
+  const links = sections.map(({ id, label }) => (
+    <li key={id}>
+      <a href={`#${id}`} className={linkClass(id)} aria-current={active === id ? 'true' : undefined}>
+        {label}
+      </a>
+    </li>
+  ));
+
   return (
-    <header ref={menuRef} className="glass glass-bar fixed inset-x-0 top-0 z-40">
-      <nav aria-label="Main" className="wrap flex h-[var(--nav-h)] items-center gap-2">
-        <a href="#top" className="display mr-auto inline-flex min-h-11 items-center text-[0.8125rem] text-text no-underline sm:text-fine">
-          Charlie De Buriatte
-        </a>
-
-        <ul className="m-0 hidden list-none items-center p-0 md:flex">
-          {sections.map(({ id, label }) => (
-            <li key={id}>
-              <a href={`#${id}`} className={linkClass(id)} aria-current={active === id ? 'true' : undefined}>
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <button type="button" onClick={onOpenCV} className="btn-primary md:ml-3">
-          View CV
-        </button>
-
-        <button
-          type="button"
-          className="inline-grid size-11 place-items-center rounded-sm text-text-2 hover:text-text md:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="nav-menu"
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
-        </button>
+    <header className="sticky top-0 z-40 border-b border-rules bg-ground">
+      <nav aria-label="Main" className="wrap">
+        <div className="flex h-[var(--nav-h)] items-center gap-2">
+          <a href="#top" className="display mr-auto inline-flex min-h-11 items-center text-[0.8125rem] text-text no-underline">
+            Charlie De Buriatte
+          </a>
+          <ul className="m-0 hidden list-none items-center p-0 md:flex">{links}</ul>
+          <button type="button" onClick={onOpenCV} className="btn-primary md:ml-3">
+            View CV
+          </button>
+        </div>
+        <ul className="-mx-3 my-0 flex list-none justify-between p-0 pb-1 md:hidden">{links}</ul>
       </nav>
-
-      {menuOpen && (
-        <ul id="nav-menu" className="m-0 list-none border-t border-silver bg-raised p-0 md:hidden">
-          {sections.map(({ id, label }) => (
-            <li key={id} className="border-b border-silver last:border-b-0">
-              <a
-                href={`#${id}`}
-                className="wrap flex min-h-12 items-center font-medium text-text no-underline hover:bg-panel"
-                onClick={() => setMenuOpen(false)}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
     </header>
   );
 }

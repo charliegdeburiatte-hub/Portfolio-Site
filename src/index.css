@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Instrument: black glass and steel, Leica details as the accent. Cool and neutral, never warm */
-  --color-ground: #0E0E0F;
-  --color-panel: #1A1B1D;
-  --color-raised: #232427;
-  --color-rules: #2E3033;
-  --color-text: #E6E8EA;
-  --color-text-2: #A3A7AC;
-  --color-anodised: #8A8D91;
-  --color-red: #D6232A;
+  /* Earthy: cream and sage grounds, dark plum as the deep accent. Token names kept from before,
+     so every component picks up the new colours without its own changes */
+  --color-ground: #F4EFE3;
+  --color-sage: #E1E6CF;
+  --color-plum: #2F1A3B;
+  --color-panel: #EBE4D3;
+  --color-raised: #FBF8F1;
+  --color-rules: #DDD5C2;
+  --color-text: #2A2721;
+  --color-text-2: #57534A;
+  /* Small labels and list markers: a deep sage */
+  --color-anodised: #55693F;
 
-  /* Silver chrome (DESIGN.md S1 to S6) */
-  --color-silver-hi: #F2F4F6;
-  --color-silver: #9DA2A8;
-  --color-silver-lo: #5C6065;
+  /* Borders: silver is the field and panel edge, silver-lo the quiet hairline, silver-hi the hover */
+  --color-silver-hi: #2A2721;
+  --color-silver: #B9AF98;
+  --color-silver-lo: #DDD5C2;
 
-  /* Corner radii by role (Tailwind's own sm/md/lg scale): controls, panels, glass */
+  /* Corner radii by role (Tailwind's own sm/md/lg scale): controls, panels, dialogs */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
@@ -27,9 +30,6 @@
 
   --font-sans: "Hanken Grotesk Variable", sans-serif;
   --font-display: "Michroma", "Hanken Grotesk Variable", sans-serif;
-
-  /* Very wide screens: the hero screenshot and glass start a column earlier */
-  --breakpoint-3xl: 112.5rem;
 }
 
 :root {
@@ -37,13 +37,7 @@
 
   --ease-focus: cubic-bezier(0.2, 0, 0, 1);
   --gutter: 1rem;
-  --margin: 1rem;
-  --guide: rgb(138 141 145 / 0.07);
-
-  /* Polished silver chrome: light at the top or top left, dark at the bottom or bottom right */
-  --chrome: linear-gradient(180deg, var(--color-silver-hi) 0%, var(--color-silver) 55%, var(--color-silver-lo) 100%);
-  --chrome-band: linear-gradient(180deg, var(--color-silver-hi), var(--color-silver) 50%, var(--color-silver-lo));
-  --chrome-frame: linear-gradient(135deg, var(--color-silver-hi) 0%, var(--color-silver) 45%, var(--color-silver-lo) 100%);
+  --margin: 1.25rem;
 }
 
 /* Unlayered, like :root above: inside @layer base these lost to it and never applied */
@@ -67,7 +61,7 @@
 @layer base {
   html {
     background: var(--color-ground);
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -82,8 +76,6 @@
     font-size: 1.0625rem;
     line-height: 1.55;
     color: var(--color-text);
-    /* No background here: html paints the ground, so the fixed grain and
-       grid guides at z-index -1 are not covered by body's own box */
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
@@ -103,20 +95,24 @@
   [id] {
     scroll-margin-top: calc(var(--nav-h) + 1rem);
   }
+  /* Phones: the header is taller, with the section links on a row of their own */
+  @media (max-width: 767px) {
+    [id] { scroll-margin-top: calc(var(--nav-h) + 4rem); }
+  }
 
   ::selection {
     background: var(--color-text);
     color: var(--color-ground);
   }
 
-  /* The focus ring: one of the two places the red appears. It settles in like a lens focusing */
+  /* The focus ring, in plum. It settles in with a short ease */
   :focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: 2px solid var(--color-plum);
     outline-offset: 3px;
     animation: focus-settle 200ms var(--ease-focus);
   }
 
-  a { color: var(--color-text); text-decoration-color: var(--color-anodised); text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+  a { color: var(--color-plum); text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
 
   html {
     scrollbar-color: var(--color-rules) var(--color-ground);
@@ -124,10 +120,12 @@
 }
 
 @layer components {
-  /* ── Grid: full width, 12 columns, nothing centred ──────────────── */
+  /* ── Grid: a centred wrap, 12 columns inside it ───────────────── */
 
   .wrap {
     width: 100%;
+    max-width: 77.5rem;
+    margin-inline: auto;
     padding-inline: var(--margin);
   }
 
@@ -144,150 +142,47 @@
     .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   }
 
-  /* Column guides behind everything, hidden on phones */
-  .grid-guides {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    display: none;
-  }
-  .grid-guides .grid-12 { height: 100%; }
-  .grid-guides span { border-inline-start: 1px solid var(--guide); }
-  .grid-guides span:nth-child(n + 9) { display: none; }
-  @media (min-width: 640px) {
-    .grid-guides { display: block; }
-  }
-  @media (min-width: 1024px) {
-    .grid-guides span:nth-child(n + 9) { display: block; }
+  /* ── Colour blocks: cream and sage sections, a plum strip where one ends ── */
+
+  .band { padding-top: 4.5rem; }
+  .band-sage { background: var(--color-sage); }
+  .band-end { height: 1rem; background: var(--color-plum); }
+  @media (max-width: 639px) {
+    .band { padding-top: 3rem; }
+    .band-end { height: 0.75rem; }
   }
 
-  /* ── Grain: a pebble texture on the ground, like vulcanite, at 3.5% ── */
+  /* Contact and the footer sit on plum. The same tokens, turned light on dark */
+  .band-plum {
+    background: #2F1A3B;
+    --color-text: #F2EAD9;
+    --color-text-2: #C9BCCB;
+    --color-anodised: #CFDCB5;
+    --color-panel: #3A2547;
+    --color-ground: #2A1734;
+    --color-silver: #8C7896;
+    --color-silver-lo: #4A3556;
+    --color-silver-hi: #F2EAD9;
+    --color-plum: #F2EAD9;
+    color: var(--color-text);
+  }
+  .band-plum a { color: #CFDCB5; }
 
-  .grain {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)'/%3E%3C/svg%3E");
+  /* ── The hills under the hero: abstract layers for depth, nothing drawn ── */
+
+  .hills { display: block; width: 100%; height: auto; }
+  .hills path { filter: drop-shadow(0 -3px 3px rgb(60 40 30 / 0.12)); }
+  @media (max-width: 639px) {
+    .hills { height: 6rem; }
   }
 
-  /* ── The scale: engraved ticks along the top edge of the grid ────── */
-  /* A major tick on every column edge, three minor ticks between, no numbers.
-     The minor ticks repeat every quarter column step, so they meet the majors exactly. */
-
-  .scale {
-    --col: calc((100% - 11 * var(--gutter)) / 12);
-    position: relative;
-    display: none;
-    height: 0.875rem;
-    background-image: linear-gradient(90deg, rgb(138 141 145 / 0.55) 1px, transparent 1px);
-    background-size: calc((100% + var(--gutter)) / 48) 5px;
-    background-repeat: repeat-x;
-  }
-  @media (min-width: 1024px) {
-    .scale { display: block; }
-  }
-  .scale-tick {
-    position: absolute;
-    top: 0;
-    left: calc(var(--i) * (var(--col) + var(--gutter)));
-    width: 1px;
-    height: 11px;
-    background: var(--color-anodised);
-    /* Engraved: the cut catches a little light on its lower edge */
-    box-shadow: 0 1px 0 rgb(255 255 255 / 0.08);
-  }
   /* ── Display type ─────────────────────────────────────────────── */
 
   .display {
     font-family: var(--font-display);
     font-weight: 400;
-    letter-spacing: 0;
+    letter-spacing: 0.01em;
     line-height: 1.12;
-    /* Whole-pixel lines, so nothing below starts on a fraction of a pixel */
-    line-height: round(nearest, 1.12em, 1px);
-  }
-
-  /* The same rounding for body-face lines that sit above the hero glass. Browsers
-     without round() keep the plain ratio from the line before. */
-  .lines-snap-130 { line-height: 1.3; line-height: round(nearest, 1.3em, 1px); }
-  .lines-snap-155 { line-height: 1.55; line-height: round(nearest, 1.55em, 1px); }
-
-  /* ── Glass: the nav, the Analyser panel, the CV viewer. Nothing else ── */
-
-  .glass {
-    position: relative;
-    isolation: isolate;
-    background: rgb(26 27 29 / 0.52);
-    -webkit-backdrop-filter: blur(16px) saturate(115%);
-    backdrop-filter: blur(16px) saturate(115%);
-    border: 1px solid rgb(255 255 255 / 0.05);
-    /* Bevel: the bottom edge sits a shade darker */
-    border-bottom-color: rgb(0 0 0 / 0.55);
-    box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35), 0 18px 40px -18px rgb(0 0 0 / 0.7);
-  }
-
-  /* The chamfer (a 1px bright line along the top edge, fading out) and a faint
-     diagonal specular share one layer, which leaves ::before free for the frame */
-  .glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background:
-      linear-gradient(90deg, rgb(255 255 255 / 0.28), transparent 85%) top / 100% 1px no-repeat,
-      linear-gradient(135deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0.02) 30%, transparent 55%);
-    pointer-events: none;
-  }
-
-  /* S3, S4: a 2px silver frame, light at the top left to dark at the bottom right */
-  .glass-frame { border: 0; }
-  .glass-frame::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    padding: 2px;
-    border-radius: inherit;
-    background: var(--chrome-frame);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* Full-bleed bars have no side edges */
-  /* S1: full-bleed bars carry a 3px silver band along the bottom edge, no side edges */
-  .glass-bar {
-    border-width: 0 0 3px;
-    border-image: var(--chrome-band) 1;
-  }
-
-  /* ── Nameplate: a steel plate with a polished chrome edge. The letters stay flat ── */
-
-  .nameplate {
-    position: relative;
-    isolation: isolate;
-    background: linear-gradient(180deg, var(--color-raised), var(--color-panel));
-    border-radius: var(--radius-md);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.1),
-      inset 0 -2px 0 rgb(0 0 0 / 0.45),
-      0 20px 40px -24px rgb(0 0 0 / 0.8);
-  }
-  .nameplate::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    padding: 2px;
-    border-radius: inherit;
-    background: var(--chrome);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
   }
 
   /* ── Buttons ──────────────────────────────────────────────────── */
@@ -300,7 +195,7 @@
     gap: 0.5rem;
     min-height: 44px;
     padding: 0 1.125rem;
-    border-radius: var(--radius-sm);
+    border-radius: 999px;
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: var(--text-note);
@@ -308,31 +203,23 @@
     white-space: nowrap;
     text-decoration: none;
     cursor: pointer;
-    transition: filter 160ms var(--ease-focus), background-color 160ms var(--ease-focus), border-color 160ms var(--ease-focus);
+    transition: background-color 160ms var(--ease-focus), border-color 160ms var(--ease-focus);
   }
 
-  /* The one primary action on screen, View CV: polished chrome, black lettering */
-  /* S2: a silver fill inside a separate chrome bezel; a dark seam parts the two */
+  /* The one primary action on screen, View CV: plum, cream lettering */
   .btn-primary {
-    color: var(--color-ground);
-    border: 2px solid transparent;
-    background:
-      linear-gradient(180deg, var(--color-silver-hi), var(--color-silver)) padding-box,
-      var(--chrome-band) border-box;
-    box-shadow:
-      inset 0 0 0 1px rgb(14 14 15 / 0.6),
-      inset 0 2px 0 rgb(255 255 255 / 0.7);
+    color: #F4EFE3;
+    background: var(--color-plum);
+    border: 0;
   }
-  .btn-primary:hover { filter: brightness(1.06); }
-  .btn-primary:active { filter: brightness(0.94); }
+  .btn-primary:hover { background: #452a55; }
 
   .btn-secondary {
     color: var(--color-text);
     background: transparent;
-    border: 1px solid var(--color-anodised);
+    border: 1px solid var(--color-silver);
   }
-  .btn-secondary:hover { border-color: var(--color-text); background: rgb(230 232 234 / 0.05); }
-  .btn-secondary:active { background: rgb(230 232 234 / 0.09); }
+  .btn-secondary:hover { border-color: var(--color-text); }
 
   .inline-link {
     display: inline-flex;
@@ -341,11 +228,11 @@
     position: relative;
     min-height: 44px;
     font-weight: 600;
-    color: var(--color-text);
+    color: var(--color-plum);
     text-decoration: underline;
-    text-decoration-color: var(--color-anodised);
+    text-decoration-color: currentColor;
     text-underline-offset: 0.3em;
-    transition: text-decoration-color 160ms var(--ease-focus), text-underline-offset 160ms var(--ease-focus);
+    transition: text-underline-offset 160ms var(--ease-focus);
   }
   /* A tap target at least 44px wide, even for short words like "PDF", without
      moving the link or changing the spacing around it */
@@ -357,70 +244,10 @@
     width: max(100%, 44px);
     transform: translateX(-50%);
   }
-  .inline-link:hover { text-decoration-color: var(--color-text); text-underline-offset: 0.2em; }
-
-  /* ── The score dial: the one knurled control ─────────────────────── */
-
-  .dial {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    width: 6.5rem;
-    height: 6.5rem;
-    border-radius: 50%;
-    flex: none;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--color-text);
-    text-decoration: none;
-    background: var(--color-panel);
-    box-shadow: inset 0 0 0 9px var(--color-raised), 0 2px 6px rgb(0 0 0 / 0.5);
-    transition: filter 160ms var(--ease-focus);
-  }
-  /* Diamond cross-hatch knurl on the rim, cut from two crossed fine gradients */
-  .dial::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: 50%;
-    padding: 9px;
-    background:
-      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 4px),
-      repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.55) 0 1px, transparent 1px 4px),
-      var(--color-raised);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-  }
-  .dial:hover { filter: brightness(1.12); }
-
-  /* The status dot: the other place the red appears */
-  .status-dot {
-    display: inline-block;
-    width: 0.4375rem;
-    height: 0.4375rem;
-    border-radius: 50%;
-    background: var(--color-red);
-  }
-
-  /* ── Photograph frame behind the glass ──────────────────────────── */
-
-  .photo {
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-rules);
-    background: var(--color-panel);
-  }
-  /* Phones and tablets: show the app's working area instead of a half-hidden score ring */
-  @media (max-width: 1023px) {
-    .photo img { transform: scale(1.5); transform-origin: 0% 100%; }
-  }
+  .inline-link:hover { text-underline-offset: 0.2em; }
 
   /* ── Form fields ──────────────────────────────────────────────── */
 
-  /* S5: field borders sit on the form panel, so they use the mid silver (6.7:1 there) */
   .field {
     font: inherit;
     color: var(--color-text);
@@ -431,32 +258,6 @@
   }
   .field:hover { border-color: var(--color-silver-hi); }
   .field:focus-visible { border-color: var(--color-silver-hi); }
-
-  /* ── Glass effects switch ─────────────────────────────────────── */
-
-  .switch {
-    position: relative;
-    display: inline-block;
-    width: 2.75rem;
-    height: 1.5rem;
-    border-radius: 999px;
-    background: var(--color-panel);
-    border: 1px solid var(--color-anodised);
-    transition: background-color 180ms var(--ease-focus), border-color 180ms var(--ease-focus);
-  }
-  .switch.is-on { background: var(--color-text-2); border-color: var(--color-anodised); }
-  .switch-knob {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 1.125rem;
-    height: 1.125rem;
-    border-radius: 50%;
-    background: var(--color-text);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
-    transition: transform 180ms var(--ease-focus);
-  }
-  .switch.is-on .switch-knob { transform: translateX(1.25rem); background: var(--color-ground); box-shadow: none; }
 }
 
 /* ── Motion ─────────────────────────────────────────────────────── */
@@ -470,40 +271,18 @@
   50% { opacity: 0; }
 }
 
-/* Reduced motion: stop what moves or flashes, keep the short colour and brightness fades,
+/* Reduced motion: stop what moves or flashes, keep the short colour fades,
    which tell you a state changed without moving anything */
 @media (prefers-reduced-motion: reduce) {
   :focus-visible { animation: none; }
-  .inline-link { transition-property: text-decoration-color; }
-  .switch-knob { transition: none; }
+  .inline-link { transition: none; }
   [style*="bios-blink"] { animation: none !important; }
 }
 
-/* ── Glass off: no backdrop-filter support, the visitor's setting, or the footer switch ── */
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass { background: var(--color-raised); }
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .glass { background: var(--color-raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .glass::after { display: none; }
-}
-
-:root[data-glass="off"] .glass {
-  background: var(--color-raised);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-:root[data-glass="off"] .glass::after { display: none; }
-
 @media (prefers-contrast: more) {
   /* Secondary text rises to the body text colour */
-  :root { --guide: var(--color-rules); --color-text-2: var(--color-text); }
-  .glass { background: var(--color-ground); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--color-anodised); }
-  .glass::after { display: none; }
-  .btn-secondary, .field, .photo { border-color: var(--color-text); }
-  .scale-tick { background-color: var(--color-text-2); }
+  :root { --color-text-2: var(--color-text); }
+  .btn-secondary, .field { border-color: var(--color-text); }
   a { text-decoration: underline; }
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 
-// The CV opens on glass, one of the three glass surfaces. It fills the page inside the margins, nothing centred. A native <dialog> gives focus trapping,
+// The CV opens on a plain raised panel. It fills the page inside the margins, nothing centred. A native <dialog> gives focus trapping,
 // Escape to close and an inert page behind it for free.
 // Android Chrome has no inline PDF viewer and leaves the iframe blank,
 // so browsers that report none get an open-in-new-tab panel instead.
@@ -23,9 +23,9 @@ function CVModal({ open, onClose }) {
       aria-labelledby="cv-title"
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}
-      className="cv-dialog fixed inset-0 m-[var(--margin)] h-[calc(100svh-2*var(--margin))] w-[calc(100%-2*var(--margin))] max-w-none max-h-none overflow-visible border-0 bg-transparent p-0 text-text backdrop:bg-[rgb(8_8_9/0.72)]"
+      className="cv-dialog fixed inset-0 m-[var(--margin)] h-[calc(100svh-2*var(--margin))] w-[calc(100%-2*var(--margin))] max-w-none max-h-none overflow-visible border-0 bg-transparent p-0 text-text backdrop:bg-[rgb(47_26_59/0.6)]"
     >
-      <div className="glass glass-frame flex h-full flex-col rounded-lg">
+      <div className="flex h-full flex-col rounded-lg border border-silver bg-raised">
         <div className="flex min-h-[2.875rem] items-center gap-3 border-b border-silver px-5 py-2">
           <h2 id="cv-title" className="m-0 mr-auto text-[1rem] font-semibold text-text">Charlie De Buriatte: CV</h2>
           <button type="button" className="btn-secondary w-11 px-0" onClick={onClose} aria-label="Close CV">
@@ -42,7 +42,7 @@ function CVModal({ open, onClose }) {
           </a>
         </div>
 
-        <div className="relative m-2 mt-1 flex-1 overflow-hidden rounded-sm border border-silver bg-raised">
+        <div className="relative m-2 mt-1 flex-1 overflow-hidden rounded-sm border border-silver bg-panel">
           {open && canShowPdf && (
             <iframe src="/cv.pdf" title="Charlie De Buriatte CV (PDF)" className="absolute inset-0 size-full border-0 bg-white" />
           )}

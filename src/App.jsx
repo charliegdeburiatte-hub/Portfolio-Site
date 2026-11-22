@@ -21,29 +21,20 @@ function App() {
       >
         Skip to content
       </a>
-      <div className="grain" data-check="grain" aria-hidden="true" />
-      <div className="grid-guides" aria-hidden="true">
-        <div className="wrap grid-12">
-          {Array.from({ length: 12 }, (_, i) => <span key={i} />)}
-        </div>
-      </div>
       <Navigation onOpenCV={openCV} />
       <main id="main">
-        {/* The engraved scale along the top edge of the grid: one major tick per column */}
-        <div className="wrap pt-[calc(var(--nav-h)+1rem)]" aria-hidden="true">
-          <div className="scale" data-check="scale">
-            {Array.from({ length: 12 }, (_, i) => (
-              <span key={i} className="scale-tick" data-tick="major" style={{ '--i': i }} />
-            ))}
-          </div>
-        </div>
-        <Hero onOpenCV={openCV} />
-        <Projects />
-        <About />
-        <Skills />
-        <Contact onOpenCV={openCV} />
+        {/* Colour blocks: the hero's hills flow into the sage of Projects, then a plum strip
+            marks the end of each section. Contact and the footer share one plum block */}
+        <Hero />
+        <div className="band band-sage"><Projects /></div>
+        <div className="band-end" aria-hidden="true" />
+        <div className="band"><About /></div>
+        <div className="band-end" aria-hidden="true" />
+        <div className="band band-sage"><Skills /></div>
+        <div className="band-end" aria-hidden="true" />
+        <div className="band band-plum"><Contact onOpenCV={openCV} /></div>
       </main>
-      <Footer />
+      <div className="band-plum"><Footer /></div>
       <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
       <EasterEggs />
     </>
