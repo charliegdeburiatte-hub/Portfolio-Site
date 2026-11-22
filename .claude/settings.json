@@ -1,5 +1,11 @@
 {
   "permissions": {
-    "deny": ["Skill(impeccable)"]
+    "deny": [
+      "Skill(impeccable)",
+      "Agent(impeccable-asset-producer)",
+      "Agent(impeccable-documenter)",
+      "Agent(impeccable-finish-reviewer)",
+      "Agent(impeccable-manual-edit-applier)"
+    ]
   }
 }
