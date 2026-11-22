@@ -40,7 +40,7 @@ Feeling to aim for: warm, crafted, calm, cosy with a little edge. Things that si
 
 - Lighter greens and beiges. Natural, earthy.
 - Neutral tones that blend together and do not stick out.
-- Dark purple (Black Sabbath purple) as the deep accent. Exact shade chosen by eye from swatches, not guessed.
+- Dark anchor colour: warm umber brown, like old timber. Chosen by Charlie on 22 Nov. It replaces the plum, which looked AI-generated and clashed with the earthy palette.
 - Blended palettes need care: text must stay easy to read (WCAG AA).
 
 ## Fonts
@@ -92,6 +92,7 @@ Draft. The voice is the part most likely to change.
 - Placeholder text, AI-sounding copy, invented facts.
 - Pixel art and a candle on screen
 - Drawn illustrations of objects or scenes (castles, coasters, buildings, people), unless Charlie supplies the art. Code-drawn art has failed. Abstract layered rolling hills in the palette are allowed, for depth.
+- Purple or violet anywhere (a known AI tell, and it clashes with the earthy palette).
 
 ## How to work
 
@@ -102,6 +103,7 @@ Draft. The voice is the part most likely to change.
 5. No external AI reviewers or extra design skills unless he asks. His eyes decide.
 6. Flag problems plainly and straight away. Ask before changing copy or anything on main.
 7. Only change what is urgent or needed. If it is not broken or blocking, leave it alone. No nitpicking.
+8. Show every result as a live page Charlie can open and click around (an HTML file or the local server URL), not only screenshots.
 
 ## Still open
 
