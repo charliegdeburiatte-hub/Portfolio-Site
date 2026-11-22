@@ -67,10 +67,9 @@ Ideas Charlie likes. Use a few, never all:
 - Little comments and jokey references to random things.
 - A short intro (purpose not decided yet).
 - A purposely dead link "into the unknown" with falling snowflakes. It must be obviously a joke, not a broken link.
-- A candle burning slowly that shows how long they have been on the site.
 - A meme when the mouse heads for the close-tab button too early. Mouse only, gentle, not on phones.
 
-Guardrails: intros are short, skippable and play once. Sound is possible but opt-in, never autoplay. A few pixels and more of the feeling. Respect reduced-motion settings.
+Guardrails: intros are short, skippable and play once. Sound is possible but opt-in, never autoplay. No pixel art on the site. Take the charm of RollerCoaster Tycoon, not the pixels. Respect reduced-motion settings.
 
 ## Voice (site copy)
 
@@ -92,6 +91,7 @@ Draft. The voice is the part most likely to change.
 - Background lines, gradient nav bars, glass panels for their own sake.
 - Toggles that do nothing, or four buttons that all lead to the CV.
 - Placeholder text, AI-sounding copy, invented facts.
+- Pixel art and a candle on screen
 
 ## How to work
 
