@@ -47,16 +47,16 @@ function Contact({ onOpenCV }) {
   ];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="wrap pt-4 pb-16 lg:pb-20">
-      <div className="grid-12 gap-y-10">
-        <SectionHeading
-          id="contact-title"
-          title="Get in touch"
-          intro="Open to IT support roles and freelance work."
-        />
+    <section id="contact" aria-labelledby="contact-title" className="wrap pb-12 lg:pb-16">
+      <div className="grid-12 gap-x-16 gap-y-8">
+        <SectionHeading id="contact-title" title="Get in touch" />
 
         {/* Plain lines, no table: each says what it is in the sentence itself */}
-        <div className="self-start sm:col-span-8 lg:col-span-5 lg:col-start-1">
+        <div className="col-span-full self-start lg:col-span-7">
+          {/* The one line that says it all, set large, then the ways to reach me */}
+          <p className="mt-0 mb-6 max-w-[28ch] text-[clamp(1.375rem,2.4vw,2rem)] font-medium leading-snug text-text">
+            Open to IT support roles and freelance work. Based in {location}. Remote preferred.
+          </p>
           {/* One list, one rhythm: every line is a 44px row, 8px apart */}
           <ul className="m-0 flex list-none flex-col gap-2 p-0">
             {links.map(({ label, href, text, external }) => (
@@ -72,7 +72,6 @@ function Contact({ onOpenCV }) {
                 </a>
               </li>
             ))}
-            <li className="flex min-h-11 items-center text-text-2">Based in {location}. Remote preferred.</li>
             <li className="flex min-h-11 flex-wrap items-center">
               <span className="text-text-2">CV&nbsp;</span>
               <span className="inline-flex flex-wrap items-center gap-x-5">
@@ -84,7 +83,7 @@ function Contact({ onOpenCV }) {
           </ul>
         </div>
 
-        <div className="rounded-md border border-silver bg-panel p-5 sm:col-span-8 sm:p-7 lg:col-span-6 lg:col-start-7">
+        <div className="col-span-full rounded-md border border-silver bg-panel p-5 sm:p-7 lg:col-span-5">
           <h3 className="m-0 text-[1rem] font-semibold text-text">Send a message</h3>
           {status === 'success' ? (
             <div ref={statusRef} tabIndex={-1} className="mt-4" role="status">
