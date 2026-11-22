@@ -18,7 +18,7 @@ function Hero() {
           </p>
         </div>
 
-        <div className="col-span-full border-l-[3px] border-anodised pl-6 lg:col-span-5">
+        <div className="col-span-full pl-6 lg:col-span-5">
           <p className="m-0 text-note text-text-2">
             <strong className="font-semibold text-text">Open to opportunities.</strong> IT support roles or freelance work, ideally remote.
           </p>
