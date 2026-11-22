@@ -101,6 +101,7 @@ Draft. The voice is the part most likely to change.
 4. Pixel-level polish comes last, after sign-off. Do not chase 1px or contrast decimals while the look is still undecided. If a small issue takes more than two rounds, stop and ask.
 5. No external AI reviewers or extra design skills unless he asks. His eyes decide.
 6. Flag problems plainly and straight away. Ask before changing copy or anything on main.
+7. Only change what is urgent or needed. If it is not broken or blocking, leave it alone. No nitpicking.
 
 ## Still open
 
