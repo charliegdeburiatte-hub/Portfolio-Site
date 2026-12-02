@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup D: paper landscape</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* D: A's layout and copy, C's colour blocking. Cream and sage sections, plum blocks where sections end */
+  :root {
+    --cream: #f4efe3;
+    --sage: #e1e6cf;
+    --sage-deep: #5e7548;
+    --ink: #2a2721;
+    --ink-2: #57534a;
+    --plum: #2f1a3b;
+    --plum-text: #f2ead9;
+    --plum-text-2: #c9bccb;
+    --red: #a5432f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 'Hanken Grotesk', sans-serif; }
+  a { color: var(--plum); text-underline-offset: 3px; }
+  .display { font-family: 'Michroma', sans-serif; font-weight: 400; letter-spacing: 0.01em; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header stays with you */
+  header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid #ddd5c2; }
+  .bar { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .bar .name { font-size: 13px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .bar nav { display: flex; gap: 22px; }
+  .bar nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .cv { background: var(--plum); color: var(--plum-text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 999px; }
+  .subnav { display: none; }
+
+  /* Colour blocking */
+  .block { padding: 80px 0; }
+  .block.cream { background: var(--cream); }
+  .block.sage { background: var(--sage); }
+  .end { height: 16px; background: var(--plum); }
+
+  /* First screen */
+  .hero { padding: 80px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.1; margin: 0; }
+  .role { font-size: 20px; font-weight: 500; color: var(--sage-deep); margin: 14px 0 0; }
+  .headline { font-size: clamp(22px, 2vw, 28px); line-height: 1.35; font-weight: 500; margin: 32px 0 0; max-width: 26ch; }
+  .hero-side { border-left: 3px solid var(--sage-deep); padding-left: 24px; }
+  .hero-side p { margin: 0; }
+  .status { font-size: 15px; color: var(--ink-2); margin-bottom: 12px !important; }
+  .status b { color: var(--ink); }
+  .intro { color: var(--ink-2); max-width: 58ch; }
+  .touch { margin-top: 16px !important; font-size: 15px; }
+
+  /* The landscape: the one playful thing on the first screen */
+  .scene-wrap { position: relative; margin-top: 40px; }
+  .scene { display: block; width: 100%; height: auto; }
+  .scene .layer { filter: drop-shadow(0 -3px 3px rgba(60, 40, 30, 0.13)); }
+  .caption { position: absolute; right: 24px; bottom: 14px; margin: 0; font-size: 13px; font-style: italic; color: var(--ink-2); }
+
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 36px; }
+  .sec-head h2 { font-size: 22px; margin: 0; }
+  .sec-head p { margin: 0; color: var(--ink-2); }
+
+  .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .tag { font-size: 13px; font-weight: 600; color: var(--sage-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+  .fix h3 { font-size: 19px; margin: 2px 0 6px; }
+  .fix p { margin: 6px 0 0; color: var(--ink-2); }
+  .fix .aside { font-style: italic; font-size: 15px; color: var(--sage-deep); margin-top: 8px; }
+
+  .apps { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+  .flagship h3 { font-size: 26px; margin: 8px 0 10px; line-height: 1.2; }
+  .flagship p { margin: 0 0 14px; }
+  .app-list { list-style: none; margin: 0; padding: 0; }
+  .app-list li { padding: 18px 0; border-bottom: 1px solid #e0d8c5; }
+  .app-list li:first-child { padding-top: 0; }
+  .app-list h4 { margin: 0; font-size: 18px; }
+  .app-list p { margin: 4px 0 0; color: var(--ink-2); }
+
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 40px; margin: 0; }
+  .skills dt { font-weight: 600; color: var(--ink-2); }
+  .skills dd { margin: 0; }
+
+  .about { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; }
+  .about p { margin: 0 0 16px; font-size: 18px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { padding: 0 0 18px; }
+  .timeline .when { font-size: 13px; color: var(--sage-deep); font-weight: 600; }
+  .timeline b { display: block; }
+
+  /* Contact is itself a plum block */
+  .contact-block { background: var(--plum); color: var(--plum-text); padding: 80px 0 32px; }
+  .contact-block a { color: #cfdcb5; }
+  .contact { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
+  .contact .big { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; margin: 0; font-weight: 500; }
+  .contact ul { list-style: none; margin: 0; padding: 0; }
+  .contact li { padding: 8px 0; }
+  .contact li span { color: var(--plum-text-2); }
+  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 72px; padding-top: 24px; border-top: 1px solid #4a3556; font-size: 14px; color: var(--plum-text-2); }
+  .unknown { color: var(--plum-text-2) !important; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .bar { height: 56px; }
+    .bar nav { display: none; }
+    .cv { padding: 8px 14px; font-size: 14px; }
+    .subnav { display: flex; justify-content: space-between; padding: 0 20px 10px; }
+    .subnav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; }
+    .block { padding: 52px 0; }
+    .end { height: 12px; }
+    .hero { padding: 36px 0 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    .headline { margin-top: 22px; }
+    /* Phones get the middle of the landscape, castle and all, at a size you can see */
+    .scene-wrap { margin-top: 28px; }
+    .scene { height: 230px; }
+    .caption { position: static; text-align: right; padding: 8px 20px 12px; background: #d6c7a2; }
+    .sec-head { flex-direction: column; gap: 4px; margin-bottom: 24px; }
+    .fixes, .apps, .about, .contact { grid-template-columns: 1fr; gap: 28px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 14px; }
+    .contact-block { padding: 52px 0 28px; }
+    footer { margin-top: 48px; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="name display" href="#top">Charlie De Buriatte</a>
+    <nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <a class="cv" href="#">View CV</a>
+  </div>
+  <nav class="subnav" aria-label="Sections"><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero cream">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display">Charlie<br>De Buriatte</h1>
+        <p class="role">IT support, Looe, Cornwall</p>
+        <p class="headline">I start with the simple checks and keep going until the fault makes sense.</p>
+      </div>
+      <div class="hero-side">
+        <p class="status"><b>Open to opportunities.</b> IT support roles or freelance work, ideally remote.</p>
+        <p class="intro">I did Tier 1‑2 support at VantageUAV and have run a home lab since 2022. I also have the Google IT Support certificate, and I've studied for CompTIA A+ but haven't sat the exam yet.</p>
+        <p class="touch"><a href="#contact">Get in touch</a></p>
+      </div>
+    </div>
+
+    <!-- Paper-cut landscape. Flat shapes, layered back to front, one coaster car going round slowly -->
+    <div class="scene-wrap" id="scene">
+      <svg class="scene" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <!-- far hills -->
+        <path class="layer" fill="#dfe3c9" d="M0 250 C 140 190, 260 200, 380 225 S 620 175, 760 200 S 1040 160, 1180 195 S 1380 205, 1440 190 V400 H0Z"/>
+        <path class="layer" fill="#e6dbc0" d="M0 285 C 160 245, 300 250, 430 268 S 680 230, 820 245 S 1100 225, 1250 250 S 1400 255, 1440 248 V400 H0Z"/>
+
+        <!-- the castle on its hill -->
+        <path class="layer" fill="#c3cca5" d="M300 372 C 470 300, 600 228, 720 226 S 970 300, 1140 372 V400 H300Z"/>
+        <g class="layer" fill="#4a3654">
+          <rect x="652" y="186" width="136" height="44"/>
+          <rect x="632" y="168" width="28" height="62"/>
+          <rect x="780" y="168" width="28" height="62"/>
+          <rect x="696" y="150" width="48" height="80"/>
+          <g>
+            <rect x="652" y="180" width="10" height="8"/><rect x="670" y="180" width="10" height="8"/><rect x="760" y="180" width="10" height="8"/><rect x="778" y="180" width="10" height="8"/>
+          </g>
+        </g>
+        <g fill="#a5432f">
+          <path d="M628 168 L646 138 L664 168Z"/>
+          <path d="M776 168 L794 138 L812 168Z"/>
+          <path d="M690 150 L720 112 L750 150Z"/>
+        </g>
+        <path d="M712 230 v-18 a8 8 0 0 1 16 0 v18z" fill="#c3cca5"/>
+        <rect x="719" y="96" width="2" height="18" fill="#4a3654"/>
+        <path d="M721 96 h14 l-4 5 l4 5 h-14z" fill="#e6dbc0"/>
+
+        <!-- coaster supports and track, in front of the castle hill -->
+        <g id="supports" stroke="#4a3654" stroke-width="2" opacity="0.55"></g>
+        <path id="track" fill="none" stroke="#2f1a3b" stroke-width="3" stroke-linecap="round"
+          d="M-20 318 C 90 318, 150 262, 250 262 S 380 330, 470 318 S 560 262, 620 268 S 700 300, 760 296 S 860 232, 940 240 S 1040 318, 1130 314 S 1290 270, 1460 282"/>
+        <g id="car">
+          <rect x="-11" y="-12" width="22" height="9" rx="3" fill="#a5432f"/>
+          <rect x="-7" y="-15" width="4" height="3" rx="1" fill="#2f1a3b"/>
+          <rect x="3" y="-15" width="4" height="3" rx="1" fill="#2f1a3b"/>
+        </g>
+
+        <!-- near hills, sage and beige, last so they cover the feet of the supports -->
+        <path class="layer" fill="#9fb07f" d="M0 352 C 150 320, 290 326, 420 342 S 640 318, 760 334 S 980 346, 1080 330 S 1330 322, 1440 336 V400 H0Z"/>
+        <path class="layer" fill="#d6c7a2" d="M0 378 C 180 360, 360 366, 520 374 S 820 358, 1000 368 S 1300 362, 1440 370 V400 H0Z"/>
+      </svg>
+      <p class="caption">It finishes if you stay long enough.</p>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section id="work" class="block sage">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Support work</h2><p>The faults I've fixed and the setup I practise on.</p></div>
+      <div class="fixes">
+        <div class="fix"><span class="tag">Fixed, VantageUAV</span><h3>Outlook not sending or receiving</h3><p>Outlook on the web worked fine. The desktop app didn't. That told me where to look.</p></div>
+        <div class="fix"><span class="tag">Completed</span><h3>Intel 13th Gen platform investigation</h3><p>Stutters, crashes and random blue screens that everything said was the graphics card.</p><p class="aside">It wasn't.</p></div>
+        <div class="fix"><span class="tag">Since 2022</span><h3>Home lab</h3><p>A small Windows domain and service desk I run on my own PC.</p></div>
+        <div class="fix"><span class="tag">Completed</span><h3>Custom PC build</h3><p>Researched the parts, then assembled and configured the PC myself.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section class="block cream">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Things I've built</h2></div>
+      <div class="apps">
+        <div class="flagship">
+          <span class="tag">v3.0.0 released</span>
+          <h3>Job Application Analyser</h3>
+          <p>Privacy-first web app that scores your CV, then writes your cover letter.</p>
+          <p style="color:var(--ink-2)">Scoring runs in your browser. Only the cover letter step sends text to Anthropic, using your own API key.</p>
+          <p><a href="#">Open the app</a> &nbsp;·&nbsp; <a href="#">View code</a></p>
+        </div>
+        <ul class="app-list">
+          <li><h4>The Freddo Index</h4><p>An economic dashboard that tracks the cost of living in the only unit that matters.</p></li>
+          <li><h4>Interview Help</h4><p>Local-first desktop app for interview prep, with AI feedback and no cloud or accounts.</p></li>
+          <li><h4>Client Portfolio Site</h4><p>My first paid client project: a portfolio site for a freelance video editor.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section id="skills" class="block sage">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Skills</h2></div>
+      <dl class="skills">
+        <dt>Certifications</dt><dd>Google IT Support Professional Certificate, completed 2025. CompTIA A+, exam ready, not yet taken.</dd>
+        <dt>Service desk</dt><dd>Technical support (Tier 1-2), Freshdesk, ITSM fundamentals and documentation, Microsoft 365 and Outlook repair, remote support</dd>
+        <dt>Systems</dt><dd>Windows 10/11 and Linux, Active Directory and Group Policy, networking (IP, DNS, DHCP), Windows Server 2025 (home lab), VMware and VirtualBox</dd>
+        <dt>Hardware</dt><dd>PC assembly and BIOS configuration, hardware fault diagnosis, laptop and peripheral inventory</dd>
+        <dt>Currently learning</dt><dd>CompTIA Network+, AWS Cloud Practitioner (planned)</dd>
+      </dl>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section id="about" class="block cream">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">About</h2></div>
+      <div class="about">
+        <div>
+          <p>I like IT support for the moment something finally works and the person can get back to what they were doing. I enjoy the figuring-it-out part, working through a fault step by step until it makes sense, but the best bit is seeing the stress lift for the other person.</p>
+          <p>The fix I remember best from VantageUAV was a colleague who couldn't send or receive email. I started with the simple checks, then tried Outlook on the web. That worked, so the account was fine and the fault was in the desktop app.</p>
+        </div>
+        <ol class="timeline">
+          <li><span class="when">Current</span><b>Studying Network+</b>Running a home lab alongside.</li>
+          <li><span class="when">2025</span><b>Google IT Support Professional Certificate</b></li>
+          <li><span class="when">Sep 2021 to Mar 2022</span><b>IT Technician at VantageUAV</b>Tier 1-2 support for 25+ remote staff.</li>
+          <li><span class="when">Sep 2019 to Oct 2020</span><b>Telephone Interviewer at IFF Research</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-block">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Get in touch</h2></div>
+      <div class="contact">
+        <p class="big">Open to IT support roles and freelance work. Based in Looe, Cornwall. Remote preferred.</p>
+        <ul>
+          <li><span>Email</span> <a href="#">charlieg.deburiatte@gmail.com</a></li>
+          <li><span>GitHub</span> <a href="#">github.com/charliegdeburiatte-hub</a></li>
+          <li><span>LinkedIn</span> <a href="#">LinkedIn profile</a></li>
+        </ul>
+      </div>
+      <footer>
+        <span>© 2026 Charlie De Buriatte, Looe, Cornwall</span>
+        <a class="unknown" href="#">Into the unknown</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Supports drop from the track to the ground; the car rides the track, about 50s a lap.
+  // With reduced motion on, the car stays parked in one place.
+  const track = document.getElementById('track');
+  const car = document.getElementById('car');
+  const supports = document.getElementById('supports');
+  const len = track.getTotalLength();
+  for (let d = 60; d < len; d += 70) {
+    const p = track.getPointAtLength(d);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', p.x); line.setAttribute('y1', p.y + 2);
+    line.setAttribute('x2', p.x); line.setAttribute('y2', 400);
+    supports.appendChild(line);
+  }
+  const place = (t) => {
+    const d = (t % 1) * len;
+    const a = track.getPointAtLength(Math.max(0, d - 2));
+    const b = track.getPointAtLength(Math.min(len, d + 2));
+    const p = track.getPointAtLength(d);
+    const angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    car.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${angle})`);
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const start = 0.36;
+  place(start);
+  if (!still.matches) {
+    const t0 = performance.now();
+    const tick = (now) => { place(start + (now - t0) / 50000); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+</script>
+</body>
+</html>

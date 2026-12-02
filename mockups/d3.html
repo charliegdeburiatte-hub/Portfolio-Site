@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup D3: umber</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* D3: d2 with its dark accent swapped for one warm umber brown. D2 was: D without the drawings. Hills kept for depth; fun is words only. A's layout and copy, C's colour blocking. Cream and sage sections, umber blocks where sections end */
+  :root {
+    --cream: #f4efe3;
+    --sage: #e1e6cf;
+    --sage-deep: #5e7548;
+    --ink: #2a2721;
+    --ink-2: #57534a;
+    /* The dark anchor: warm umber, like old timber. Change it here and everything dark follows */
+    --umber: #3F2C20;
+    --umber-text: #f2ead9;
+    --umber-text-2: #d8cbb8;
+    --umber-line: color-mix(in srgb, var(--umber), #f2ead9 14%);
+    --red: #a5432f;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.6 'Hanken Grotesk', sans-serif; }
+  a { color: var(--umber); text-underline-offset: 3px; }
+  .display { font-family: 'Michroma', sans-serif; font-weight: 400; letter-spacing: 0.01em; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header stays with you */
+  header { position: sticky; top: 0; z-index: 10; background: var(--cream); border-bottom: 1px solid #ddd5c2; }
+  .bar { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .bar .name { font-size: 13px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .bar nav { display: flex; gap: 22px; }
+  .bar nav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .cv { background: var(--umber); color: var(--umber-text); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 999px; }
+  .subnav { display: none; }
+
+  /* Colour blocking */
+  .block { padding: 80px 0; }
+  .block.cream { background: var(--cream); }
+  .block.sage { background: var(--sage); }
+  .end { height: 16px; background: var(--umber); }
+
+  /* First screen */
+  .hero { padding: 80px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.1; margin: 0; }
+  .role { font-size: 20px; font-weight: 500; color: var(--sage-deep); margin: 14px 0 0; }
+  .headline { font-size: clamp(22px, 2vw, 28px); line-height: 1.35; font-weight: 500; margin: 32px 0 0; max-width: 26ch; }
+  .hero-side { border-left: 3px solid var(--sage-deep); padding-left: 24px; }
+  .hero-side p { margin: 0; }
+  .status { font-size: 15px; color: var(--ink-2); margin-bottom: 12px !important; }
+  .status b { color: var(--ink); }
+  .intro { color: var(--ink-2); max-width: 58ch; }
+  .touch { margin-top: 16px !important; font-size: 15px; }
+
+  /* The landscape: the one playful thing on the first screen */
+  /* Hills sit straight under the hero text; the front layer is the next section's sage, so they flow into it */
+  .hills { display: block; width: 100%; height: auto; margin-top: 48px; }
+  .hills path { filter: drop-shadow(0 -3px 3px rgba(60, 40, 30, 0.12)); }
+  /* Suggested lines: words-only fun, each one marked so it can be kept or cut */
+  .quip { font-style: italic; font-size: 15px; color: var(--sage-deep); margin: 8px 0 0; }
+  .sugg { font-style: normal; font-size: 12px; font-weight: 600; color: var(--red); border: 1px dashed currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; white-space: nowrap; }
+  .contact-block .sugg { color: #f0a58f; }
+
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 36px; }
+  .sec-head h2 { font-size: 22px; margin: 0; }
+  .sec-head p { margin: 0; color: var(--ink-2); }
+
+  .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; }
+  .tag { font-size: 13px; font-weight: 600; color: var(--sage-deep); text-transform: uppercase; letter-spacing: 0.06em; }
+  .fix h3 { font-size: 19px; margin: 2px 0 6px; }
+  .fix p { margin: 6px 0 0; color: var(--ink-2); }
+  .fix .aside { font-style: italic; font-size: 15px; color: var(--sage-deep); margin-top: 8px; }
+
+  .apps { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; }
+  .flagship h3 { font-size: 26px; margin: 8px 0 10px; line-height: 1.2; }
+  .flagship p { margin: 0 0 14px; }
+  .app-list { list-style: none; margin: 0; padding: 0; }
+  .app-list li { padding: 18px 0; border-bottom: 1px solid #e0d8c5; }
+  .app-list li:first-child { padding-top: 0; }
+  .app-list h4 { margin: 0; font-size: 18px; }
+  .app-list p { margin: 4px 0 0; color: var(--ink-2); }
+
+  .skills { display: grid; grid-template-columns: 200px 1fr; gap: 14px 40px; margin: 0; }
+  .skills dt { font-weight: 600; color: var(--ink-2); }
+  .skills dd { margin: 0; }
+
+  .about { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; }
+  .about p { margin: 0 0 16px; font-size: 18px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { padding: 0 0 18px; }
+  .timeline .when { font-size: 13px; color: var(--sage-deep); font-weight: 600; }
+  .timeline b { display: block; }
+
+  /* Contact is itself an umber block */
+  .contact-block { background: var(--umber); color: var(--umber-text); padding: 80px 0 32px; }
+  .contact-block a { color: #cfdcb5; }
+  .contact { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: start; }
+  .contact .big { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.3; margin: 0; font-weight: 500; }
+  .contact ul { list-style: none; margin: 0; padding: 0; }
+  .contact li { padding: 8px 0; }
+  .contact li span { color: var(--umber-text-2); }
+  footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--umber-line); font-size: 14px; color: var(--umber-text-2); }
+  .unknown { color: var(--umber-text-2) !important; }
+
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .bar { height: 56px; }
+    .bar nav { display: none; }
+    .cv { padding: 8px 14px; font-size: 14px; }
+    .subnav { display: flex; justify-content: space-between; padding: 0 20px 10px; }
+    .subnav a { color: var(--ink-2); text-decoration: none; font-weight: 500; font-size: 15px; }
+    .block { padding: 52px 0; }
+    .end { height: 12px; }
+    .hero { padding: 36px 0 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+    .headline { margin-top: 22px; }
+    /* Phones: the hills keep their height instead of shrinking to a strip */
+    .hills { height: 96px; margin-top: 32px; }
+    .sec-head { flex-direction: column; gap: 4px; margin-bottom: 24px; }
+    .fixes, .apps, .about, .contact { grid-template-columns: 1fr; gap: 28px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 14px; }
+    .contact-block { padding: 52px 0 28px; }
+    footer { margin-top: 48px; flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="name display" href="#top">Charlie De Buriatte</a>
+    <nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <a class="cv" href="#">View CV</a>
+  </div>
+  <nav class="subnav" aria-label="Sections"><a href="#work">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero cream">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="display">Charlie<br>De Buriatte</h1>
+        <p class="role">IT support, Looe, Cornwall</p>
+        <p class="headline">I start with the simple checks and keep going until the fault makes sense.</p>
+      </div>
+      <div class="hero-side">
+        <p class="status"><b>Open to opportunities.</b> IT support roles or freelance work, ideally remote.</p>
+        <p class="intro">I did Tier 1‑2 support at VantageUAV and have run a home lab since 2022. I also have the Google IT Support certificate, and I've studied for CompTIA A+ but haven't sat the exam yet.</p>
+        <p class="touch"><a href="#contact">Get in touch</a></p>
+      </div>
+    </div>
+
+    <!-- Layered hills, abstract, for depth only -->
+    <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#dfe3c9" d="M0 70 C 160 20, 300 30, 440 52 S 700 10, 860 34 S 1140 4, 1300 30 S 1410 38, 1440 30 V170 H0Z"/>
+      <path fill="#e6dbc0" d="M0 98 C 170 62, 320 68, 470 86 S 740 50, 900 66 S 1180 46, 1320 70 S 1420 76, 1440 72 V170 H0Z"/>
+      <path fill="#c3cca5" d="M0 122 C 140 96, 300 98, 450 114 S 720 86, 880 100 S 1160 88, 1300 104 S 1410 110, 1440 106 V170 H0Z"/>
+      <path fill="#d6c7a2" d="M0 142 C 180 124, 360 128, 520 138 S 820 120, 1000 132 S 1300 126, 1440 134 V170 H0Z"/>
+      <path fill="#e1e6cf" d="M0 160 C 200 148, 400 152, 600 158 S 960 146, 1160 154 S 1360 152, 1440 156 V170 H0Z"/>
+    </svg>
+  </section>
+
+  <section id="work" class="block sage" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Support work</h2><p>The faults I've fixed and the setup I practise on.</p></div>
+      <div class="fixes">
+        <div class="fix"><span class="tag">Fixed, VantageUAV</span><h3>Outlook not sending or receiving</h3><p>Outlook on the web worked fine. The desktop app didn't. That told me where to look.</p></div>
+        <div class="fix"><span class="tag">Completed</span><h3>Intel 13th Gen platform investigation</h3><p>Stutters, crashes and random blue screens that everything said was the graphics card.</p><p class="aside">It wasn't.</p></div>
+        <div class="fix"><span class="tag">Since 2022</span><h3>Home lab</h3><p>A small Windows domain and service desk I run on my own PC.</p></div>
+        <div class="fix"><span class="tag">Completed</span><h3>Custom PC build</h3><p>Researched the parts, then assembled and configured the PC myself.</p></div>
+      </div>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section class="block cream">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Things I've built</h2></div>
+      <div class="apps">
+        <div class="flagship">
+          <span class="tag">v3.0.0 released</span>
+          <h3>Job Application Analyser</h3>
+          <p>Privacy-first web app that scores your CV, then writes your cover letter.</p>
+          <p style="color:var(--ink-2)">Scoring runs in your browser. Only the cover letter step sends text to Anthropic, using your own API key.</p>
+          <p><a href="#">Open the app</a> &nbsp;·&nbsp; <a href="#">View code</a></p>
+        </div>
+        <ul class="app-list">
+          <li><h4>The Freddo Index</h4><p>An economic dashboard that tracks the cost of living in the only unit that matters.</p><p class="quip">Not financial advice. Possibly chocolate advice.<span class="sugg">(suggested)</span></p></li>
+          <li><h4>Interview Help</h4><p>Local-first desktop app for interview prep, with AI feedback and no cloud or accounts.</p></li>
+          <li><h4>Client Portfolio Site</h4><p>My first paid client project: a portfolio site for a freelance video editor.</p><p class="quip">Private client, so no link. You'll have to take my word for it.<span class="sugg">(suggested)</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section id="skills" class="block sage">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Skills</h2></div>
+      <dl class="skills">
+        <dt>Certifications</dt><dd>Google IT Support Professional Certificate, completed 2025. CompTIA A+, exam ready, not yet taken.</dd>
+        <dt>Service desk</dt><dd>Technical support (Tier 1-2), Freshdesk, ITSM fundamentals and documentation, Microsoft 365 and Outlook repair, remote support</dd>
+        <dt>Systems</dt><dd>Windows 10/11 and Linux, Active Directory and Group Policy, networking (IP, DNS, DHCP), Windows Server 2025 (home lab), VMware and VirtualBox</dd>
+        <dt>Hardware</dt><dd>PC assembly and BIOS configuration, hardware fault diagnosis, laptop and peripheral inventory</dd>
+        <dt>Currently learning</dt><dd>CompTIA Network+, AWS Cloud Practitioner (planned)</dd>
+      </dl>
+    </div>
+  </section>
+  <div class="end"></div>
+
+  <section id="about" class="block cream">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">About</h2></div>
+      <div class="about">
+        <div>
+          <p>I like IT support for the moment something finally works and the person can get back to what they were doing. I enjoy the figuring-it-out part, working through a fault step by step until it makes sense, but the best bit is seeing the stress lift for the other person.</p>
+          <p>The fix I remember best from VantageUAV was a colleague who couldn't send or receive email. I started with the simple checks, then tried Outlook on the web. That worked, so the account was fine and the fault was in the desktop app.</p>
+        </div>
+        <ol class="timeline">
+          <li><span class="when">Current</span><b>Studying Network+</b>Running a home lab alongside.</li>
+          <li><span class="when">2025</span><b>Google IT Support Professional Certificate</b></li>
+          <li><span class="when">Sep 2021 to Mar 2022</span><b>IT Technician at VantageUAV</b>Tier 1-2 support for 25+ remote staff.</li>
+          <li><span class="when">Sep 2019 to Oct 2020</span><b>Telephone Interviewer at IFF Research</b></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-block">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="display">Get in touch</h2></div>
+      <div class="contact">
+        <p class="big">Open to IT support roles and freelance work. Based in Looe, Cornwall. Remote preferred.</p>
+        <ul>
+          <li><span>Email</span> <a href="#">charlieg.deburiatte@gmail.com</a></li>
+          <li><span>GitHub</span> <a href="#">github.com/charliegdeburiatte-hub</a></li>
+          <li><span>LinkedIn</span> <a href="#">LinkedIn profile</a></li>
+        </ul>
+      </div>
+      <footer>
+        <span>© 2026 Charlie De Buriatte, Looe, Cornwall</span>
+        <span><a class="unknown" href="#">Into the unknown</a> <span style="font-style:italic">It goes nowhere. That's on purpose.</span><span class="sugg">(suggested)</span></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
